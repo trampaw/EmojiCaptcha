@@ -40,8 +40,7 @@ print(f"Options: {captcha_data.options}")
 
 # Save the captcha image
 try:
-    # captcha_data.image is a BytesIO object
-    captcha_data.image.seek(0) # Go to the start of the BytesIO buffer
+    # captcha_data.image is a BytesIO object ready to read
     with open("captcha_image.png", "wb") as f:
         f.write(captcha_data.image.read())
     print("Captcha image saved to captcha_image.png")
@@ -69,7 +68,6 @@ print(f"Options (8): {captcha_data.options}")
 
 # Save the image (similar to the basic example)
 try:
-    captcha_data.image.seek(0)
     with open("captcha_image_8_options.png", "wb") as f:
         f.write(captcha_data.image.read())
     print("Captcha image with 8 options saved to captcha_image_8_options.png")
@@ -124,6 +122,7 @@ emoji_captcha_instance = EmojiCaptcha() # Uses default background
 
 # Generate captcha using the instance
 # You can also specify variants_count here
+# Instance-based usage caches the background image for better performance
 instance_captcha_data: Captcha = emoji_captcha_instance.generate(variants_count=5)
 
 print(f"Instance - Solution: {instance_captcha_data.solution}")
@@ -131,7 +130,6 @@ print(f"Instance - Options (5): {instance_captcha_data.options}")
 
 # Save the image (similar to the basic example)
 try:
-    instance_captcha_data.image.seek(0)
     with open("instance_captcha.png", "wb") as f:
         f.write(instance_captcha_data.image.read())
     print("Instance-generated captcha saved to instance_captcha.png")
