@@ -18,3 +18,11 @@ cover/
 *.c
 *.so
 venv/
+
+# Test captcha output files
+example_captcha.png
+custom_example_captcha.png
+instance_captcha.png
+captcha_image.png
+captcha_image_8_options.png
+custom_bg_captcha.png
